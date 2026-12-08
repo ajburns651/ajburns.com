@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <title>AB | LSDO Laboratory</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Undergraduate research at the UCSD Design Optimization Laboratory: concurrent quadrotor design and GNC optimization via nonlinear model predictive control, with a segment-wise warm-start strategy that made previously divergent racecourse configurations solve reliably.">
-  <meta property="og:title" content="UCSD Design Optimization Laboratory | Alexander Burns">
-  <meta property="og:description" content="Undergraduate research at the UCSD Design Optimization Laboratory: concurrent quadrotor design and GNC optimization via nonlinear model predictive control, with a segment-wise warm-start strategy that made previously divergent racecourse configurations solve reliably.">
+  <meta name="description" content="Undergraduate research at the UCSD Large-Scale Design Optimization Laboratory: minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions solved with IPOPT and JAX derivatives.">
+  <meta property="og:title" content="UCSD Large-Scale Design Optimization Laboratory | Alexander Burns">
+  <meta property="og:description" content="Minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions solved with IPOPT and JAX derivatives.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ajburns.com/experiences/lsdo.html">
   <meta property="og:image" content="https://ajburns.com/assets/images/experiences/lsdo/hero.png">
@@ -14,9 +14,78 @@
   <meta property="og:image:height" content="349">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../css/experiences.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
   <style>
     body {
       background-color: #ffffff;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
+
+    .eq-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: -0.25rem;
+    }
+
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .results-table caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666;
+      padding-bottom: 8px;
+    }
+
+    .results-table th,
+    .results-table td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 8px 10px;
+      text-align: right;
+    }
+
+    .results-table th:first-child,
+    .results-table td:first-child {
+      text-align: left;
+    }
+
+    .results-table thead th {
+      border-bottom: 1px solid #b8b8b8;
+      font-size: 0.8rem;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .results-table td {
+      font-family: "Courier New", monospace;
+    }
+
+    .results-table td:first-child {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @media (max-width: 560px) {
+      .results-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 0.85rem;
+      }
     }
   </style>
 </head>
@@ -34,7 +103,7 @@
   <div class="hero-overlay"></div>
   <div class="hero-content">
     <h1>UCSD LSDO Lab</h1>
-    <p class="project-page-hero-subtitle">Undergraduate Research Assistant</p>
+    <p class="project-page-hero-subtitle">Minimum-time quadrotor optimal control</p>
   </div>
 </header>
 
@@ -45,133 +114,220 @@
     <div class="project-row">
       <div class="project-text">
         <p>
-          I joined the <span class="accent-text">Large Scale Design Optimization (LSDO) Lab</span>
-          in <strong>January 2025</strong>, where the group develops scalable,
-          gradient-based multidisciplinary design optimization (MDO) methods
-          for complex aerospace systems. The lab emphasizes tightly coupled
-          modeling of aerodynamics, structures, propulsion, and controls,
-          enabling concurrent optimization of vehicle configuration,
-          mission performance, and control strategies.
+          Undergraduate research with Prof. John Hwang in the Large-Scale Design Optimization (LSDO) Lab. The lab
+          works on control co-design, where a vehicle's design and its control are optimized in one problem. My
+          project applied it to a racing quadrotor: vehicle design variables and the minimum-time trajectory of a
+          full rigid-body model through a sequence of gates, optimized together, with a receding-horizon nonlinear
+          MPC built on the same transcriptions.
         </p>
         <p>
-          My work spans conceptual aircraft design and autonomous vehicle
-          optimization, bridging low-fidelity design tools, high-fidelity
-          models, and practical engineering constraints.
+          I wrote the trajectory problem with four transcriptions (trapezoidal collocation, single shooting,
+          multiple shooting, and scaled multiple shooting) in the lab's CSDL framework and in JAX, and solved each
+          with IPOPT through modOpt using exact first and second derivatives.
         </p>
       </div>
     </div>
-  </section>
-
-  <!-- EXPERIENCE 1 -->
-  <section class="experience-section">
-    <h3 class="experience-title">Blended Wing Body Aircraft Conceptual Design</h3>
-
-    <div class="project-row">
-      <div class="project-text">
-        <p>
-          I conducted <strong>preliminary conceptual design and sizing</strong>
-          for a <strong>Blended Wing Body (BWB)</strong> aircraft configuration by
-          generating initial geometry and performance parameters and validating
-          mission requirements using <strong>OpenVSP</strong>.
-        </p>
-        <p>
-          This work included <strong>low-fidelity, single-point aerodynamic
-          optimization</strong> to assess feasibility, explore the design trade
-          space, and inform higher-fidelity multidisciplinary analyses.
-        </p>
-      </div>
-
-      <div class="project-image">
-        <img loading="lazy" src="../assets/images/experiences/lsdo/openvsp.png"
-             alt="Blended Wing Body conceptual aircraft design in OpenVSP">
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE 2 -->
-  <section class="experience-section">
-    <h3 class="experience-title">Geometry-to-CAD Pipeline Investigation</h3>
-
-    <div class="project-row">
-      <div class="project-image">
-        <img loading="lazy" src="../assets/images/experiences/lsdo/esp.png"
-             alt="Engineering Sketch Pad parameterized CAD geometry">
-      </div>
-
-      <div class="project-text">
-        <p>
-          The lab's gradient-based, adjoint MDO studies output optimized
-          <strong>B-spline geometries</strong>, which are not directly usable as
-          manufacturable CAD. I investigated
-          <strong>Engineering Sketch Pad</strong> &mdash; specifically its
-          approach of fitting parameterized CAD primitives to point cloud
-          geometry &mdash; to assess whether the same methodology could be
-          adopted for our aircraft and concept optimization outputs.
-        </p>
-        <p>
-          The goal was to reduce friction between optimization-driven design and
-          downstream engineering workflows: a repeatable path from an optimizer's
-          B-spline result to a high-fidelity, industry-ready CAD representation.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- EXPERIENCE 3 -->
-  <section class="experience-section">
-    <h3 class="experience-title">Concurrent Quadrotor Design & GNC Optimization</h3>
 
     <div class="quadrotor-pair">
       <figure>
         <video src="../assets/images/experiences/lsdo/quadinitial.mp4"
                autoplay loop muted playsinline preload="metadata"
-               aria-label="Initial quadrotor warm-start trajectory"></video>
+               aria-label="Warm-start quadrotor trajectory through three gates, 3.10 s"></video>
       </figure>
       <figure>
         <video src="../assets/images/experiences/lsdo/quadoptimized.mp4"
                autoplay loop muted playsinline preload="metadata"
-               aria-label="Optimized quadrotor trajectory through gates"></video>
+               aria-label="Optimized quadrotor trajectory through the same three gates, 1.42 s"></video>
       </figure>
     </div>
 
     <p class="quadrotor-caption">
-      Comparison of warm-start and optimized quadrotor trajectories through
-      disk gates using trajectory optimization.
+      Three-gate course. Left: warm-start trajectory, 3.10 s. Right: the optimized trajectory seeded from it, 1.42 s.
     </p>
+  </section>
+
+  <!-- MODEL -->
+  <section class="experience-section">
+    <h3 class="experience-title">Vehicle Model</h3>
 
     <div class="project-row">
       <div class="project-text">
         <p>
-          I am optimizing quadrotor <strong>vehicle design concurrently with
-          GNC algorithms</strong> by
-          constructing a holistic vehicle and trajectory optimization framework
-          through <strong>Model Predictive Control</strong>.
+          The state is position, velocity, attitude quaternion and body rates,
+          \(\boldsymbol x = (\boldsymbol r, \boldsymbol v, \boldsymbol q, \boldsymbol\omega) \in \mathbb{R}^{13}\),
+          and the controls are the four rotor thrusts \(\boldsymbol u = (T_1, \dots, T_4)\). The quaternion avoids the
+          gimbal singularities of Euler angles at the large attitudes a racing quadrotor reaches.
+        </p>
+      </div>
+    </div>
+
+    $$\dot{\boldsymbol r} = \boldsymbol v, \qquad
+      \dot{\boldsymbol v} = \frac{1}{m} R(\boldsymbol q)\begin{bmatrix}0\\0\\ \textstyle\sum_i T_i\end{bmatrix} - \begin{bmatrix}0\\0\\g\end{bmatrix}, \qquad
+      \dot{\boldsymbol q} = \tfrac12\,\boldsymbol q \otimes \begin{bmatrix}0\\ \boldsymbol\omega\end{bmatrix}, \qquad
+      \dot{\boldsymbol\omega} = J^{-1}\big(\boldsymbol\tau - \boldsymbol\omega \times J\boldsymbol\omega\big)$$
+
+    $$\tau_x = \tfrac{l}{\sqrt2}(T_1 + T_2 - T_3 - T_4), \qquad
+      \tau_y = \tfrac{l}{\sqrt2}(-T_1 + T_2 + T_3 - T_4), \qquad
+      \tau_z = c_\tau(T_1 - T_2 + T_3 - T_4)$$
+    <p class="eq-note">X-configuration allocation. Baseline vehicle: \(m = 1.5\) kg, \(l = 0.25\) m,
+      \(J = \mathrm{diag}(0.02, 0.02, 0.04)\) kg&middot;m&sup2;, \(c_\tau = 0.01\) m, \(0 \le T_i \le 5\) N.</p>
+  </section>
+
+  <!-- CO-DESIGN AND MPC -->
+  <section class="experience-section">
+    <h3 class="experience-title">Design Variables and Receding-Horizon MPC</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          In the co-design problem, vehicle parameters enter the dynamics as design variables alongside \(t_f\) and the
+          thrust history, so the optimizer trades airframe against trajectory instead of fitting a trajectory to a
+          fixed vehicle. Because the problem is written in CSDL and JAX, derivatives with respect to the design
+          variables come from the same automatic differentiation as the trajectory terms.
         </p>
         <p>
-          This approach integrates system-level performance models, mission
-          requirements, and control-law constraints, enabling reduced design
-          margins and improved vehicle efficiency compared to traditional
-          sequential design methodologies.
+          The receding-horizon controller re-solves the optimal-control problem over a finite horizon from the current
+          state at each control step, applies the first control, and moves the horizon forward.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="experience-section">
+    <h3 class="experience-title">Problem Formulation</h3>
+
+    <div class="project-row">
+      <div class="project-text">
         <p>
-          The coupled problem is hard to converge. I implemented a
-          <strong>segment-wise warm-starting strategy</strong> that seeds each
-          trajectory segment from the previous solve, which produced stable,
-          computationally efficient solutions across randomized racecourse
-          configurations that had previously <strong>stalled or diverged</strong>.
+          Each segment between two gates is a free-final-time problem: minimize the flight time subject to the
+          dynamics, the thrust bounds, and boundary conditions at the gates.
         </p>
+      </div>
+    </div>
+
+    $$\min_{t_f,\;\boldsymbol u(\cdot)}\; t_f
+      \quad \text{s.t.} \quad \dot{\boldsymbol x} = f(\boldsymbol x, \boldsymbol u),\quad
+      0 \le T_i(t) \le T_{\max},\quad 0.5 \le t_f \le 5\ \text{s},\quad
+      \boldsymbol x(0) = \boldsymbol x_{k},\quad \boldsymbol x(t_f) = \boldsymbol x_{k+1}$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Each gate state is a hover at the gate centre (zero velocity, level attitude, zero rates). This fixes
+          both ends of every segment, so the segments are independent and are solved in parallel on separate CPU
+          cores. Joined end to end, they give a feasible trajectory for the whole course. That trajectory is the
+          warm start for a full-course solve that drops the hover at intermediate gates and flies through them.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRANSCRIPTIONS -->
+  <section class="experience-section">
+    <h3 class="experience-title">Transcriptions</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <ul>
+          <li><strong>Trapezoidal collocation.</strong> States and controls at every node are decision variables,
+            and the dynamics enter as defect constraints
+            \(\boldsymbol x_{k+1} - \boldsymbol x_k - \tfrac{h}{2}\big(f(\boldsymbol x_k, \boldsymbol u_k) + f(\boldsymbol x_{k+1}, \boldsymbol u_k)\big) = 0\),
+            with \(h = t_f/N\). The initial guess is a straight-line interpolation of the states with hover thrust.</li>
+          <li><strong>Single shooting.</strong> Only \(t_f\) and the thrust history are variables. The state comes from
+            fifth-order Runge&ndash;Kutta integration inside the constraint function, and the only constraints are the
+            13 terminal conditions. A small problem, but every terminal residual depends on every control, so the
+            Jacobian is dense and strongly nonlinear.</li>
+          <li><strong>Multiple shooting.</strong> The horizon is split into \(M\) shoots. The state at the start of
+            each shoot is a variable, and continuity between shoots is a constraint. This keeps the sensitivity of the
+            terminal state to early controls bounded. The shoot states are initialized by integrating hover thrust
+            forward, so the initial guess satisfies the dynamics instead of a straight line.</li>
+          <li><strong>Scaled multiple shooting.</strong> All variables and residuals are nondimensionalized
+            (\(L = 5\) m, \(V = 4\) m/s, \(T = 5\) N, \(\omega = 5\) rad/s, \(t = 2\) s) so the Jacobian entries are of
+            similar size. Shoots are integrated with a fifth-order Runge&ndash;Kutta step, and constraints are met to
+            \(\pm 10^{-3}\) in scaled units.</li>
+        </ul>
+        <p>
+          In JAX, each integrator is a <code>lax.scan</code> over the control steps, and the shoots are evaluated
+          together with <code>vmap</code>. The objective and constraint Jacobians and the Lagrangian Hessian come
+          from automatic differentiation, so IPOPT runs with exact second derivatives instead of a quasi-Newton
+          approximation.
+        </p>
+      </div>
+    </div>
+
+    <table class="results-table">
+      <caption>Problem size per segment</caption>
+      <thead>
+        <tr><th>Transcription</th><th>Grid</th><th>Variables</th><th>Equality constraints</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Trapezoidal collocation (CSDL)</td><td>N = 25</td><td>443</td><td>351</td></tr>
+        <tr><td>Trapezoidal collocation (JAX)</td><td>N = 10</td><td>184</td><td>156</td></tr>
+        <tr><td>Single shooting, RK5</td><td>N = 10</td><td>41</td><td>13</td></tr>
+        <tr><td>Multiple shooting, RK4</td><td>N = 800, M = 20</td><td>3,461</td><td>273</td></tr>
+        <tr><td>Scaled multiple shooting, RK5</td><td>N = 400, M = 4</td><td>1,653</td><td>65</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="experience-section">
+    <h3 class="experience-title">Results</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Trapezoidal collocation was the most reliable transcription. Every variable enters only a few defect
+          constraints, so the Jacobian and Hessian are sparse and IPOPT converges from a crude straight-line guess.
+          The shooting methods put all of the nonlinearity of the integrated dynamics into a few constraints, and
+          neither converged within the iteration limit from a hover-thrust guess. Single shooting is cheap per iteration, but
+          every terminal residual depends on every thrust. Multiple shooting with 800 RK4 steps is accurate, but
+          each iteration differentiates through the full integration, and it ran about 500 s per segment.
+          Nondimensional scaling is the step aimed at that conditioning problem.
+        </p>
+      </div>
+    </div>
+
+    <table class="results-table">
+      <caption>Rerun of the trajectory scripts, per segment (IPOPT)</caption>
+      <thead>
+        <tr><th>Transcription</th><th>Segments</th><th>Converged</th><th>Iterations</th><th>Solve time</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Trapezoidal collocation (JAX), N = 10</td><td>3</td><td>3 of 3</td><td>22, 24, 171</td><td>0.3&ndash;2.1 s</td></tr>
+        <tr><td>Single shooting, RK5, N = 10</td><td>4</td><td>0 of 4</td><td>500 (limit)</td><td>1.6&ndash;1.8 s</td></tr>
+        <tr><td>Multiple shooting, RK4, N = 800, M = 20</td><td>4</td><td>0 of 4</td><td>300 (limit)</td><td>490&ndash;530 s</td></tr>
+      </tbody>
+    </table>
+    <p class="eq-note">Collocation segment flight times on the three-gate course: 1.75, 1.64 and 1.64 s, hover to hover.</p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="experience-section">
+    <h3 class="experience-title">Next Steps</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <ul>
+          <li>Treat each gate as a disk the vehicle passes through, not a point it reaches, so the solver can use the
+            whole opening.</li>
+          <li>Replace the fixed gate-to-segment assignment with progress (complementarity) constraints, following
+            Foehn et al., so the time spent on each gate is optimized along with the trajectory.</li>
+        </ul>
       </div>
     </div>
   </section>
 
   <!-- SKILLS -->
   <section class="skills-section-lsdo">
-    <div class="skills-header">TOP SKILLS & TOOLS UTILIZED</div>
+    <div class="skills-header">TOP SKILLS &amp; TOOLS UTILIZED</div>
     <div class="skills-grid">
-      <div class="skill-tag">Multidisciplinary Design Optimization</div>
-      <div class="skill-tag">OpenVSP</div>
-      <div class="skill-tag">Model Predictive Control</div>
-      <div class="skill-tag">Gradient-Based Optimization</div>
+      <div class="skill-tag">Nonlinear Optimal Control</div>
+      <div class="skill-tag">Collocation &amp; Multiple Shooting</div>
+      <div class="skill-tag">IPOPT &amp; modOpt</div>
+      <div class="skill-tag">JAX &amp; CSDL</div>
+      <div class="skill-tag">Quaternion Rigid-Body Dynamics</div>
     </div>
   </section>
 

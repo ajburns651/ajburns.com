@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AB | Space Rendezvous Laboratory</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Graduate research at the Stanford Space Rendezvous Laboratory: a reduced-order model of the laser push on a servicer's relative orbit during laser detumbling of debris, and a drag-offset station-keeping design that uses the push to cancel differential drag.">
+  <meta property="og:title" content="Stanford Space Rendezvous Laboratory | Alexander Burns">
+  <meta property="og:description" content="A reduced-order model of the laser push on a servicer's relative orbit during laser detumbling of debris, and a drag-offset station-keeping design that uses the push to cancel differential drag.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://ajburns.com/experiences/slab.html">
+  <meta property="og:image" content="https://ajburns.com/assets/images/experiences/slab/hero.jpg">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="216">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../css/experiences.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\(', right: '\\)', display: false}]});"></script>
+  <style>
+    body {
+      background-color: #ffffff;
+    }
+
+    /* Full-width figures. The shared .project-image is locked to 50% by a
+       !important rule, so these need their own block. */
+    .figure-wide {
+      margin: 0 0 0.5rem;
+    }
+
+    .figure-wide img,
+    .figure-wide video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid #e4e4e4;
+    }
+
+    .figure-wide.figure-narrow img {
+      max-width: 620px;
+      margin: 0 auto;
+    }
+
+    /* SLAB logo (from slab.stanford.edu). The lettering is dark, so it sits on the white page, not the hero. */
+    .lab-logo {
+      display: block;
+      width: min(460px, 100%);
+      margin: 0 auto 1.75rem;
+    }
+
+    .lab-logo img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Display equations scroll sideways on a phone instead of overflowing. */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 0;
+    }
+
+    .eq-note {
+      font-size: 0.85rem;
+      color: #666;
+      margin-top: -0.25rem;
+    }
+
+    /* Data tables. No table styling exists in the shared sheet. */
+    .results-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin: 0.5rem 0 0.75rem;
+    }
+
+    .results-table caption {
+      caption-side: top;
+      text-align: left;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #666;
+      padding-bottom: 8px;
+    }
+
+    .results-table th,
+    .results-table td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 8px 10px;
+      text-align: right;
+    }
+
+    .results-table th:first-child,
+    .results-table td:first-child {
+      text-align: left;
+    }
+
+    .results-table thead th {
+      border-bottom: 1px solid #b8b8b8;
+      font-size: 0.8rem;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .results-table td {
+      font-family: "Courier New", monospace;
+    }
+
+    .results-table td:first-child {
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    @media (max-width: 560px) {
+      .results-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<a href="../index.html" class="back-home">
+  <svg class="back-home-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+    <path d="M10 3 L5 8 L10 13" />
+  </svg>
+  <span>Portfolio</span>
+</a>
+
+<header class="project-page-hero"
+        style="background-image: url('../assets/images/experiences/slab/hero.jpg');">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Space Rendezvous Laboratory (SLAB)</h1>
+    <p class="project-page-hero-subtitle">Relative-orbit dynamics and station keeping for laser detumbling</p>
+  </div>
+</header>
+
+<main class="project-detail-container">
+
+  <!-- OVERVIEW -->
+  <section class="experience-section">
+    <a class="lab-logo" href="https://slab.stanford.edu" target="_blank" rel="noopener">
+      <img src="../assets/images/experiences/slab/slab-logo.webp" width="1058" height="239"
+        alt="Stanford Space Rendezvous Laboratory logo">
+    </a>
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Research with Prof. Simone D'Amico at the Space Rendezvous Laboratory, in collaboration with Orbital
+          Lasers. A servicer detumbles a large debris object by laser ablation. Each pulse vaporizes a thin layer
+          of the target's surface, and the torque from the ablation plume stops the tumble over hundreds of hours.
+          During that time the servicer flies a passively safe relative orbit around the target. The laser
+          also pushes the target, which perturbs that relative orbit.
+        </p>
+        <p>
+          I model the push in relative orbital elements (ROE) and use the model to design the station keeping.
+          The work has four parts:
+        </p>
+        <ul>
+          <li>a reduced-order model (ROM) of the orbit-averaged push, in the style of Lowe and D'Amico's swarm ROM
+            for \(J_2\) and drag;</li>
+          <li>a drag-offset station-keeping design that uses the push to cancel differential drag;</li>
+          <li>an analysis of the part of the push that the ROM does not capture in closed form;</li>
+          <li>validation against a high-fidelity simulation of the coupled detumble and relative orbit.</li>
+        </ul>
+      </div>
+    </div>
+
+    <table class="results-table">
+      <caption>Main results</caption>
+      <thead>
+        <tr><th>Result</th><th>Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Rest point, model vs simulation (500 km, mean \(a\delta\lambda\))</td><td>within 4 m</td></tr>
+        <tr><td>Along-track spring period, model vs simulation (500 km)</td><td>43&ndash;50 h vs 38&ndash;51 h</td></tr>
+        <tr><td>&Delta;v to detumble, drag offset vs centred orbit</td><td>40&ndash;58% lower</td></tr>
+        <tr><td>Share of deadband cost caused by the sideways push</td><td>~43%</td></tr>
+        <tr><td>Cost of the drag offset: longer detumble (larger mean range)</td><td>9&ndash;19%</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="experience-section">
+    <h3 class="experience-title">Problem Setup</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The target is the chief and the servicer is the deputy. The state is the mean quasi-nonsingular ROE,
+          \(\delta\boldsymbol\alpha = (\delta a, \delta\lambda, \delta e_x, \delta e_y, \delta i_x, \delta i_y)\),
+          with polar forms \(\delta\boldsymbol e = \delta e(\cos\phi, \sin\phi)\) and
+          \(\delta\boldsymbol i = \delta i(\cos\theta, \sin\theta)\). The nominal orbit is E/I-separated
+          (\(\delta\boldsymbol e \parallel \delta\boldsymbol i\)), so the radial&ndash;normal projection never passes
+          through the target. The reference case is a 2900 kg SL-type rocket body at 87.9&deg; inclination, a
+          0.72 mN ablation force (\(F/m_t = 2.48\times10^{-7}\) m/s&sup2;), and a 100 m E/I orbit.
+        </p>
+        <p>
+          The laser pushes the target along the inward normal of the face it hits, and the servicer feels no
+          reaction. The detumble controller fires only at faces whose normal is within 70&deg; of the line of
+          sight. I split the relative acceleration into a part along the line of sight \(\hat{\boldsymbol\rho}\) and a
+          part across it, then average over the tumble (minutes) at a fixed point on the relative orbit:
+        </p>
+      </div>
+    </div>
+
+    $$\boldsymbol p = \frac{F}{m_t}\chi\cos\beta\,\hat{\boldsymbol\rho} + \frac{F}{m_t}\chi\sin\beta\,\hat{\boldsymbol s},
+      \qquad
+      \bar{\boldsymbol p}(u) = k_L\,\hat{\boldsymbol\rho}(u) + \bar{\boldsymbol p}_S(u),
+      \qquad
+      k_L = \frac{F}{m_t}\langle\chi\cos\beta\rangle$$
+    <p class="eq-note">\(\chi = 1\) while firing. In simulation, \(k_L = 0.43\)&ndash;\(0.50\,F/m_t\) depending on the control tick.</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Holding the ROE fixed over one orbit and averaging the Gauss variational equations over \(u\) gives the
+          first-order averaged dynamics. Projecting the result onto the polar ROE separates the size rates (pushes in
+          phase with the relative velocity) from the turning rates (pushes in phase with the relative position). Over
+          30 orbits at 600 km, the averaged model follows the orbit means of the instantaneous model to within
+          1 cm in \(a\delta\boldsymbol e\) and \(a\delta\boldsymbol i\).
+        </p>
+      </div>
+      <div class="project-image">
+        <img loading="lazy" src="../assets/images/experiences/slab/fig-concept.webp"
+          alt="In-plane view of the E/I relative orbit with beam-push arrows: centred, where along-track components cancel, and offset, where the mean along-track push balances drag">
+        <p class="figure-caption">The beam push on the relative orbit (blue): (a) centred orbit, where the along-track
+          components cancel and drag must be removed with burns; (b) drag-offset orbit, \(\Pi = 0.40\).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEAM PART -->
+  <section class="experience-section">
+    <h3 class="experience-title">Beam Part: Rates from the Mean Range</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          With \(\boldsymbol p = k_L\hat{\boldsymbol\rho}\), each bracket of the averaged equations is a partial
+          derivative of the range \(|\boldsymbol\rho|\) with respect to one polar ROE, at every \(u\). The average
+          commutes with the derivatives, so every rate of the beam part comes from one scalar, the mean range
+          \(\bar R = \langle|\boldsymbol\rho|\rangle\):
+        </p>
+      </div>
+    </div>
+
+    $$\begin{aligned}
+      \frac{d(a\delta a)}{dt} &= \frac{2k_L}{n}\frac{\partial\bar R}{\partial(a\delta\lambda)}, &
+      \frac{d(a\delta\lambda)}{dt} &= -\frac{2k_L}{n}\frac{\partial\bar R}{\partial(a\delta a)} - \frac32 n\,a\delta a,\\
+      \frac{d(a\delta e)}{dt} &= -\frac{k_L}{n\,a\delta e}\frac{\partial\bar R}{\partial\phi}, &
+      \dot\phi &= \frac{k_L}{n\,a\delta e}\frac{\partial\bar R}{\partial(a\delta e)},\\
+      \frac{d(a\delta i)}{dt} &= -\frac{k_L}{n\,a\delta i}\frac{\partial\bar R}{\partial\theta}, &
+      \dot\theta &= \frac{k_L}{n\,a\delta i}\frac{\partial\bar R}{\partial(a\delta i)}.
+    \end{aligned}$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The reason is structural. The GVE matrix is the transposed position map times a constant antisymmetric
+          matrix, \(M(u) = \Pi_J B(u)^T\) with \(\Pi_J = \mathrm{diag}(-2J, J, J)\), and a line-of-sight push is a
+          gradient, \(k_L\hat{\boldsymbol\rho} = \nabla_{\boldsymbol\rho}(k_L|\boldsymbol\rho|)\). The GVE therefore
+          turn the beam push into a Hamiltonian flow. Including Keplerian drift and a uniform differential drag
+          \(\bar p_t\):
+        </p>
+      </div>
+    </div>
+
+    $$\frac{d(a\delta\boldsymbol\alpha)}{dt} = \frac1n\,\Pi_J\,\nabla_{a\delta\boldsymbol\alpha}H,
+      \qquad
+      H = \tfrac38 n^2(a\delta a)^2 + k_L\bar R + \bar p_t\,a\delta\lambda$$
+    <p class="eq-note">This is the relative-orbit form of Lagrange's planetary equations, with \(k_L\bar R\) as the disturbing
+      function. It still holds if \(k_L\) varies with range, with \(k_L\bar R\) replaced by \(\langle\Phi(|\boldsymbol\rho|)\rangle\) and \(\Phi' = k_L\).</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>The following hold for any relative orbit, without evaluating \(\bar R\):</p>
+        <ul>
+          <li><strong>No shrink.</strong> \(\bar R\) depends on \(\phi\) and \(\theta\) only through \(\theta - \phi\),
+            so \((a\delta e)^2 + (a\delta i)^2\) is conserved. The beam can turn the vectors and trade size between
+            them, but it cannot shrink the relative orbit.</li>
+          <li><strong>Scaling.</strong> \(\bar R\) is homogeneous of degree one in the ROE, so the coefficients depend
+            only on the shape, and the turning rates scale as \(k_L/(n\,a\delta e)\).</li>
+          <li><strong>Convexity.</strong> \(\bar R\) is the mean of a norm of a linear map, so
+            \(\partial^2\bar R/\partial(a\delta\lambda)^2 \ge 0\). The along-track motion is a restoring spring for
+            every shape, and a given drag has a single balance point.</li>
+          <li><strong>Drag limit.</strong> \(|\hat\rho_t| \le 1\), so the beam can cancel at most \(|\bar p_t| \le k_L\).</li>
+          <li><strong>Bounded motion.</strong> \(H\) is conserved and \(\bar R \ge |a\delta\lambda|\), so for
+            \(|\bar p_t| < k_L\) the motion stays bounded.</li>
+        </ul>
+        <p>
+          For the centred E/I orbit, \(\boldsymbol\rho\) traces an ellipse, and \(\bar R\) is its perimeter over
+          \(2\pi\). This gives closed forms in complete elliptic integrals of parameter \(-m\), with
+          \(m = 3 + \delta i^2/\delta e^2\):
+        </p>
+      </div>
+    </div>
+
+    $$\bar R = \frac{2}{\pi}\,a\delta e\,E(-m),
+      \qquad
+      C_\phi = \frac{2}{\pi}\frac{(m-3)K + 3E}{m},
+      \qquad
+      C_\theta = \frac{2}{\pi}\frac{E - K}{m}$$
+    <p class="eq-note">\(C_\phi = 1.419\) and \(C_\theta = 0.259\) for \(\delta i = \delta e\). These play the role of
+      \(5\cos^2 i - 1\) in the \(J_2\) rate.</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Other shapes have no elementary closed form. I evaluate them with a 24-point trapezoidal sum of the
+          instantaneous GVE around the orbit. The error decays exponentially with the number of points, at a rate
+          set by how close the complex zeros of \(|\boldsymbol\rho|^2\) are to the real axis. Over 20,000 random
+          shapes in the deadband range (closest approach 0.87&ndash;1.04 \(a\delta e\)), the worst error is
+          \(1.1\times10^{-5}\,k_L/n\).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REST POINT -->
+  <section class="experience-section">
+    <h3 class="experience-title">Along-Track Rest Point and Spring</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          On an aligned orbit, the servicer rests where the beam's mean along-track push cancels the drag:
+        </p>
+      </div>
+    </div>
+
+    $$\frac{\partial\bar R}{\partial(a\delta\lambda)}\bigg|_{\delta\lambda^*} = -\frac{\bar p_t}{k_L},
+      \qquad
+      \Pi = \frac{|\bar p_t|}{k_L},
+      \qquad
+      \omega_s^2 = 3k_L\frac{\partial^2\bar R}{\partial(a\delta\lambda)^2}$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          By the scaling result, \(\delta\lambda^*/\delta e\) depends only on \(\Pi\) and \(\delta i/\delta e\). An
+          along-track offset leaves the radial&ndash;normal projection unchanged, so the offset orbit stays passively
+          safe. The stiffness \(a\delta e\,\partial^2\bar R/\partial(a\delta\lambda)^2\) is 0.336 on the centred
+          orbit and stays between 0.34 and 0.38 up to \(\delta\lambda \approx 1.7\,\delta e\). For a 100 m orbit at
+          500 km the period is about 50 h.
+        </p>
+        <p>
+          Beyond \(\delta\lambda \approx 2\delta e\) the target leaves the in-plane projection of the orbit, the mean
+          push saturates toward \(k_L\), and the spring softens. Simulations put the practical drag limit at
+          \(\Pi = 0.66\)&ndash;\(0.88\). It is lower than the bound of 1 because a swing can carry the servicer past
+          saturation, and because \(k_L\) falls with range.
+        </p>
+      </div>
+      <div class="project-image">
+        <img loading="lazy" src="../assets/images/experiences/slab/fig-balance.webp"
+          alt="Mean-range derivatives against along-track offset: the mean along-track push rises from 0 toward 1 with three simulated rest points marked, and the E/I turning coefficient and spring stiffness fall with offset">
+        <p class="figure-caption">(a) Mean along-track push per unit \(k_L\), equal to \(\Pi\) at the rest point, with
+          three simulated rest points. (b) E/I turning coefficient and spring stiffness. Solid \(\delta i = \delta e\),
+          dashed \(\delta i = \delta e/2\).</p>
+      </div>
+    </div>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The next animation shows the drag limit at 600 km. Below \(\Pi_{\text{crit}}\) the E/I deadband alone holds
+          the formation. At \(\Pi = 1.22\) without along-track burns, the servicer drifts away. With
+          \(a\delta\lambda\) station keeping it stays, but it pays 120 mm/s in along-track pairs.
+        </p>
+      </div>
+    </div>
+
+    <figure class="figure-wide">
+      <video src="../assets/images/experiences/slab/drag-limit-cases.mp4" controls loop muted playsinline preload="metadata"
+        aria-label="Three side-by-side runs at 600 km: drag ratio 0.07 held by the deadband alone, drag ratio 1.22 drifting away without along-track burns, and drag ratio 1.22 held with along-track station keeping"></video>
+    </figure>
+    <p class="figure-caption">Three runs, 600 km, 100 m E/I orbit: \(|\Pi| = 0.07\) with no along-track burns; \(|\Pi| = 1.22\)
+      (servicer with twice the ballistic coefficient) with no along-track burns; \(|\Pi| = 1.22\) with \(a\delta\lambda\)
+      station keeping. Bottom: minimum range per orbit and cumulative &Delta;v.</p>
+  </section>
+
+  <!-- E/I ANGLE -->
+  <section class="experience-section">
+    <h3 class="experience-title">E/I Angle and Freeze Size</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          With \(\dot\phi = C_\phi k_L/(n\,a\delta e)\) and \(\dot\theta = C_\theta k_L/(n\,a\delta e)\), adding
+          \(J_2\) gives the E/I angle rate. Above 63.4&deg; inclination \(J_2\) turns \(\delta\boldsymbol e\) the other
+          way, so the angle is frozen at one size:
+        </p>
+      </div>
+    </div>
+
+    $$\omega_{EI} = (C_\phi - C_\theta)\frac{k_L}{n\,a\delta e} + \kappa(5\cos^2 i - 1),
+      \qquad
+      a\delta e^{*} = \frac{(C_\phi - C_\theta)\,k_L}{n\,\kappa\,|5\cos^2 i - 1|}$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          For a centred orbit at 600 km with \(k_L = 0.45\,F/m_t\), \(a\delta e^* = 164\) m. An along-track offset
+          lowers \(C_\phi - C_\theta\), from 1.16 centred to 0.85 at \(\Pi = 0.40\) and 0.58 at \(\Pi = 0.57\). The
+          beam then turns the E/I angle 27% and 50% more slowly, and the freeze size falls in proportion: at 500 km,
+          from 153 m to 112 m at \(\Pi = 0.40\).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRAG OFFSET -->
+  <section class="experience-section">
+    <h3 class="experience-title">Drag-Offset Station Keeping</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The design places the E/I orbit at the rest point instead of on the target. The mean beam push cancels the
+          drag and the spring holds the servicer there, so no along-track station keeping is needed. The E/I deadband
+          (15% in size, 20&deg; in angle) gets two changes:
+        </p>
+        <ul>
+          <li><strong>Damper.</strong> At the rest point \(d(a\delta a)/dt = 0\), so \(|a\delta a|\) peaks as the
+            servicer passes through it. When the orbit-averaged \(|a\delta a|\) stops growing, a pair of equal
+            tangential burns half an orbit apart nulls it. This stops a swing of amplitude \(A\) for
+            \(\Delta v = A\omega_s/3\), leaves \(\delta\boldsymbol e\) unchanged, and does not require knowing where the
+            rest point is.</li>
+          <li><strong>Three-burn \(\delta\boldsymbol e\) correction.</strong> A tangential pair steps
+            \(a\delta\lambda\) by up to \(3\pi\Delta v/n\), which excites the spring. Three tangential burns over one
+            orbit, with the step chosen so the along-track push is the same before and after, avoid this.</li>
+        </ul>
+        <p>
+          The rest point moves as the drag and the beam efficiency change during the detumble, and the spring carries
+          the servicer with it. Neither quantity has to be estimated. The design has two settings: \(\Pi\) fixes the
+          offset that cancels the drag, and the size can be set near \(a\delta e^*\) so the E/I angle barely drifts.
+          That leaves only the shrink from the sideways part to pay for.
+        </p>
+      </div>
+    </div>
+
+    <figure class="figure-wide">
+      <video src="../assets/images/experiences/slab/drag-offset-three-burn.mp4" controls loop muted playsinline preload="metadata"
+        aria-label="Animation of a drag-offset run at the 112 m freeze size with the E/I deadband, three-burn corrections and damper: 3D path, R-N and R-T planes, E/I vectors, range, angular momentum and cumulative delta-v"></video>
+    </figure>
+    <p class="figure-caption">Drag-offset design at the freeze size: 500 km, \(a\delta e = a\delta i = 112\) m, started at
+      \(a\delta\lambda = +128\) m, E/I deadband with three-burn corrections and damper. Panels: path in the target's RTN
+      frame with the ellipse centre and model rest point, R&ndash;N and R&ndash;T planes, \(a\delta\boldsymbol e\) and
+      \(a\delta\boldsymbol i\), range, target angular momentum, and cumulative &Delta;v.</p>
+
+    <figure class="figure-wide">
+      <video src="../assets/images/experiences/slab/drag-offset-no-burns.mp4" controls loop muted playsinline preload="metadata"
+        aria-label="The same 112 m drag-offset case with no burns: the E/I vectors stay aligned while the orbit shrinks and the rest point follows it inward"></video>
+    </figure>
+    <p class="figure-caption">Same case with no burns. The E/I angle stays within a few degrees because the size is near
+      \(a\delta e^*\). The orbit shrinks under the sideways push, and the servicer follows the rest point inward.</p>
+
+    <figure class="figure-wide">
+      <img loading="lazy" src="../assets/images/experiences/slab/fig-restpoint.webp"
+        alt="Three panels over 13 days: simulated mean along-track offset oscillating around the model rest point with no burns, the same with the deadband and damper burns, and the E/I sizes sawtoothing inside the 15% window">
+    </figure>
+    <p class="figure-caption">Simulated mean \(a\delta\lambda\) against the model rest point, 500 km, 100 m orbit started 100 m
+      ahead: (a) no burns, mean offset 86 m simulated vs 88 m model; (b) deadband with damper, 110 m vs 106 m, with three
+      damper pairs totalling 1.0 mm/s; (c) sizes in run (b) with the &plusmn;15% window.</p>
+  </section>
+
+  <!-- SIDEWAYS -->
+  <section class="experience-section">
+    <h3 class="experience-title">Sideways Part</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Since the beam part conserves size, any net shrink is work done by the sideways part against the relative
+          velocity:
+        </p>
+      </div>
+    </div>
+
+    $$\frac{d}{dt}\Big[\frac{(a\delta e)^2 + (a\delta i)^2}{2} - \frac{3(a\delta a)^2}{8}\Big] = \frac{\langle\boldsymbol p\cdot\boldsymbol v\rangle}{n^2}$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          I applied the split to the laser force recorded at every integrator stage of two 48 h simulations (600 km,
+          centred E/I orbit, 0.31&deg; pointing error, 10 s held beam). At 100 m the beam angle averages 44&deg;, the
+          laser fires 86% of the time, and \(k_L = 0.50\,F/m_t\).
+        </p>
+      </div>
+    </div>
+
+    <table class="results-table">
+      <caption>Rates from the two parts, 100 m E/I orbit, first 48 h</caption>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>d(a&delta;e)/dt, m/day</th>
+          <th>&phi;&#775;, deg/day</th>
+          <th>d(a&delta;i)/dt, m/day</th>
+          <th>&theta;&#775;, deg/day</th>
+          <th>&lang;p&middot;v&rang;/n&sup2;, m&sup2;/day</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Beam, simulation</td><td>&minus;0.03</td><td>+8.13</td><td>+0.02</td><td>+1.54</td><td>&minus;2</td></tr>
+        <tr><td>Beam, model</td><td>0</td><td>+8.05</td><td>0</td><td>+1.55</td><td>0</td></tr>
+        <tr><td>Sideways, simulation</td><td>&minus;2.51</td><td>&minus;0.02</td><td>+0.51</td><td>0.00</td><td>&minus;192</td></tr>
+      </tbody>
+    </table>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          A least-squares fit of a constant plus once-per-orbit terms gives
+          \(\bar{\boldsymbol p}_S \approx -A_r\sin(u-\phi)\,\hat{\boldsymbol R} - A_t\cos(u-\phi)\,\hat{\boldsymbol T}\),
+          with \(A_r = 29\times10^{-9}\) and \(A_t = 17\times10^{-9}\) m/s&sup2;. All other in-plane terms are below
+          \(4\times10^{-9}\). This is a linear drag on the relative velocity, and it shrinks the orbit at
+          \(-(A_t + A_r/2)/n = -2.51\) m/day, which is the full measured value. At 300 m the sign reverses and the orbit
+          grows slightly.
+        </p>
+        <p>
+          Shorter control ticks do not remove it. At 1 s and 0.125 s the controller fires less often and at more oblique
+          faces, and the shrink rate rises to 3.6 and 3.2 m/day. The sideways part is set by which faces the controller
+          selects at each point of the relative orbit, not by how often the beam is re-aimed. No first-principles model
+          predicts that selection yet, so I'm fitting it as a sparse Legendre-polynomial closure in slow dimensionless
+          inputs: tumble rate over orbit rate, spin-axis angle to the orbit normal, pointing miss over target size,
+          rotation between beam updates, \(\delta i/\delta e\) and \(\delta\lambda/\delta e\). The degree is chosen by
+          leave-one-run-out cross-validation.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST -->
+  <section class="experience-section">
+    <h3 class="experience-title">Maintenance Cost</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The deadband restores \(\delta\boldsymbol i\) with one normal burn and turns \(\delta\boldsymbol e\) onto it
+          with tangential burns. It pays for the E/I turning plus the \(\delta\boldsymbol e\) shrink, added as vectors,
+          and for the \(\delta\boldsymbol i\) shrink. This extends Lowe and D'Amico's Eq. 33 to drift that both turns
+          and shrinks. Along-track pairs, needed on a centred orbit or beyond the drag limit, cost the net mean
+          along-track acceleration:
+        </p>
+      </div>
+    </div>
+
+    $$\Delta v_A = \frac n2\int_0^T\sqrt{(a\delta e\,\omega_{EI})^2 + \Big(\frac{d(a\delta e)}{dt}\Big)^2}\,dt + n\int_0^T\Big|\frac{d(a\delta i)}{dt}\Big|\,dt,
+      \qquad
+      \frac{d\,\Delta v_B}{dt} = \Big|\bar p_t + k_L\frac{\partial\bar R}{\partial(a\delta\lambda)}\Big|$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The window sizes drop out to first order. The only loss is the chord-versus-arc factor
+          \(\delta\phi/\sin\delta\phi\). Normalized by \(F/m_t\), both costs depend on two parameters: the forcing ratio
+          \(\varepsilon = (F/m_t)/(n^2 a\delta e)\) and the drag ratio \(\Pi\). For aligned orbits, with
+          \(\Delta C = C_\phi - C_\theta\), \(\kappa_L = k_L/(F/m_t)\), \(\varepsilon_J = \kappa|5\cos^2 i - 1|/n\), and
+          shrink rates \(s_e, s_i\):
+        </p>
+      </div>
+    </div>
+
+    $$\frac{m_t}{F}\frac{d\,\Delta v_A}{dt} = \frac12\sqrt{\Big(\kappa_L\Delta C - \frac{\varepsilon_J}{\varepsilon}\Big)^2 + s_e^2} + s_i$$
+    <p class="eq-note">The centred orbit adds \(\kappa_L\Pi\) for along-track pairs, and the drag offset adds nothing. At 500 km,
+      100 m, \(\Pi = 0.40\): 8.8 mm/s per day centred (3.9 of it along-track) vs 4.2 mm/s per day at the offset.</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          In simulation, at 500 km the centred design uses 91.7 mm/s in 12.3 days (43.6 mm/s along-track) and the drag
+          offset uses 54.6 mm/s in 13.4 days (1.0 mm/s along-track). At 600 km with a servicer of 1.5 times the area
+          (\(\Pi = 0.57\)), the costs are 127.6 and 53.2 mm/s. Over the detumble, the saving is 40% and 58%. A centred
+          design with two-burn E/I pairs used 113.6 mm/s at 500 km, so the saving does not come from the three-burn
+          correction. The cost of the offset is a 9% and 19% longer detumble, because the mean range is 14% and 27% larger.
+        </p>
+      </div>
+      <div class="project-image">
+        <img loading="lazy" src="../assets/images/experiences/slab/fig-dv.webp"
+          alt="Cumulative delta-v to detumble for the centred and drag-offset designs at 500 km and 600 km with 1.5 times drag, with model slopes dashed">
+        <p class="figure-caption">Cumulative &Delta;v to detumble: centred orbit with an along-track band (orange) vs drag
+          offset with a damper (blue). Dotted: along-track burns only. Dashed: model.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALIDATION -->
+  <section class="experience-section">
+    <h3 class="experience-title">Validation</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The reference is a coupled simulation of the target's attitude and the relative orbit, integrated together
+          with fixed-step RK4. It includes:
+        </p>
+        <ul>
+          <li>gravity to degree 5 (up to 60 available), with the gravity-gradient torque from the same recursion;</li>
+          <li>DE440 Sun and Moon;</li>
+          <li>panel drag and SRP on a 4148-facet rocket-body mesh, with a tabulated self-shadowing model;</li>
+          <li>eddy-current torque from an IGRF-14 dipole;</li>
+          <li>the ray-cast laser push on the face hit, with pointing error;</li>
+          <li>the detumble torque controller and the station-keeping controller.</li>
+        </ul>
+        <p>
+          I wrote it as a Python port of the lab's MATLAB simulator, checked against the MATLAB reference runs. Only the
+          ray casting is compiled (numba). A run stops when the angular momentum falls below 5% of its initial value.
+        </p>
+      </div>
+    </div>
+
+    <table class="results-table">
+      <caption>Model vs simulation (600 km, i = 87.9&deg;, 100 m orbit unless noted)</caption>
+      <thead>
+        <tr><th>Quantity</th><th>Model</th><th>Simulation</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>&delta;e turning, beam part, deg/day</td><td>8.05</td><td>8.13</td></tr>
+        <tr><td>&delta;i turning, beam part, deg/day</td><td>1.55</td><td>1.54</td></tr>
+        <tr><td>Size change, beam part, m/day</td><td>0</td><td>&minus;0.03, +0.02</td></tr>
+        <tr><td>Rest point, 500 km, no burns / drag offset, m</td><td>88 / 106</td><td>86 / 110</td></tr>
+        <tr><td>Along-track spring period, 500 km, h</td><td>43&ndash;50</td><td>38&ndash;51</td></tr>
+        <tr><td>Deadband &Delta;v, days 0&ndash;4.6, in-plane / normal, mm/s</td><td>14.5 / 1.85</td><td>14.5 / 1.8</td></tr>
+        <tr><td>Deadband &Delta;v, days 4.6&ndash;9.2, in-plane / normal, mm/s</td><td>13.3 / 9.8</td><td>13.2 / 9.8</td></tr>
+        <tr><td>Along-track pairs, &Pi; = 1.0, mm/s/day</td><td>9.0</td><td>9.0</td></tr>
+        <tr><td>Station keeping, 500 km, centred / offset, mm/s/day</td><td>8.8 / 4.2</td><td>7.5 / 4.1</td></tr>
+        <tr><td>Station keeping, 600 km, 1.5&times; drag, centred / offset, mm/s/day</td><td>10.7 / 4.3</td><td>10.4 / 3.7</td></tr>
+      </tbody>
+    </table>
+    <p class="eq-note">Deadband costs use the shrink rates measured on each segment. The polynomial closure will predict them.</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Two effects in the simulation matter for the detumble itself. First, below about 450 km the aerodynamic torque
+          on the target reaches the laser's. Gravity gradient against aero and SRP then sets a once-per-orbit attitude
+          equilibrium up to 12&deg; from the gravity-gradient goal at 300 km. Second, the eddy-current torque damps the
+          tumble by roughly 2&ndash;10% of the laser's contribution.
+        </p>
+      </div>
+      <div class="project-image">
+        <img loading="lazy" src="../assets/images/experiences/slab/body-rates.webp"
+          alt="Target body rates over 320 hours decaying from about 1 deg/s to near zero">
+        <p class="figure-caption">Target body rates during a full detumble from ~1&deg;/s: degree-5 gravity, Sun, Moon,
+          drag and SRP.</p>
+      </div>
+    </div>
+
+    <figure class="figure-wide">
+      <img loading="lazy" src="../assets/images/experiences/slab/aero-equilibrium.webp"
+        alt="Four panels on the target's pitch equilibrium under gravity-gradient and aerodynamic torque at 300 to 500 km">
+    </figure>
+    <p class="figure-caption">Target pitch equilibrium under gravity-gradient, aero and SRP torques (panel model,
+      Harris&ndash;Priester density). Below ~400 km a fixed attitude goal can't be held.</p>
+  </section>
+
+  <!-- MAP -->
+  <section class="experience-section">
+    <h3 class="experience-title">Feasibility Map</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The map shows the ratio of drag-offset to centred &Delta;v over \(\varepsilon\) and \(\Pi\) at 600 km, with the
+          simulations overlaid. It has three boundaries:
+        </p>
+        <ul>
+          <li><strong>Freeze lines.</strong> The centred freeze is at \(\varepsilon_f = 1.3\times10^{-3}\). The
+            drag-offset freeze moves to larger \(\varepsilon\) as \(\Pi\) grows. \(J_2\) dominates the turning to the left
+            of each line, and the laser dominates to the right.</li>
+          <li><strong>Drag limit.</strong> Above \(\Pi = 0.66\)&ndash;\(0.88\), both designs need along-track pairs.</li>
+          <li><strong>Strong forcing.</strong> The beam turns \(\delta\boldsymbol e\) by about \(4\varepsilon\) rad per
+            orbit. Above \(\varepsilon \approx 0.05\), first-order averaging no longer holds. Geostationary runs, which
+            have no drag, agree: the orbit held at \(\varepsilon = 0.016\) and 0.047 and was lost at 0.47.</li>
+        </ul>
+        <p>
+          The drag offset helps most for \(10^{-3} \lesssim \varepsilon \lesssim 10^{-2}\), which covers ~100 m orbits in
+          LEO, and for \(\Pi\) from 0.4 up to the drag limit. There it needs 25&ndash;55% of the centred &Delta;v.
+        </p>
+      </div>
+      <div class="project-image">
+        <img loading="lazy" src="../assets/images/experiences/slab/fig-map.webp"
+          alt="Contour map of drag-offset over centred delta-v versus forcing ratio and drag ratio, with freeze lines, the simulated drag limit band, the strongly forced hatched region and simulation markers">
+        <p class="figure-caption">&Delta;v of the drag-offset design over that of the centred design, 600 km,
+          \(i = 87.9^\circ\). Circles: simulations that held. Crosses: lost.</p>
+      </div>
+    </div>
+
+    <figure class="figure-wide">
+      <video src="../assets/images/experiences/slab/forcing-ratio-cases.mp4" controls loop muted playsinline preload="metadata"
+        aria-label="Three geostationary runs at E/I sizes of 100 m, 1 km and 3 km: the 100 m case loses the formation while the larger orbits hold"></video>
+    </figure>
+    <p class="figure-caption">Geostationary orbit, \(\Pi = 0\), three E/I sizes: \(\varepsilon = 0.467\) (100 m),
+      0.047 (1 km) and 0.016 (3 km). The strongly forced 100 m orbit is lost. Bottom: minimum range over orbit size,
+      target angular momentum, and cumulative &Delta;v.</p>
+  </section>
+
+  <!-- NEXT -->
+  <section class="experience-section">
+    <h3 class="experience-title">Remaining Work</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <ul>
+          <li>Fit and validate the polynomial closure for the sideways part on held-out runs.</li>
+          <li>Model the range dependence of \(k_L\): 0.50 \(F/m_t\) at 100 m and 0.32 at 300 m under a held beam.</li>
+          <li>Build a model of the detumble time as a function of range, so the offset's cost enters the trade directly.</li>
+          <li>Replace truth with estimated relative states in the controllers.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section-lsdo">
+    <div class="skills-header">TOP SKILLS &amp; TOOLS UTILIZED</div>
+    <div class="skills-grid">
+      <div class="skill-tag">Relative Orbital Elements &amp; GVE</div>
+      <div class="skill-tag">Averaging &amp; Hamiltonian Methods</div>
+      <div class="skill-tag">Formation Station Keeping</div>
+      <div class="skill-tag">Coupled Orbit&ndash;Attitude Simulation</div>
+      <div class="skill-tag">Python, NumPy &amp; Numba</div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-bar">
+  <div class="footer-container">
+    <div class="footer-left">
+      <a href="https://www.linkedin.com/in/alex-burns1/" target="_blank" class="linkedin-link">
+        <img loading="lazy" src="../assets/images/LinkedIn_icon.png" alt="LinkedIn" class="linkedin-icon">
+        <span class="linkedin-text">LinkedIn</span>
+      </a>
+    </div>
+
+    <div class="footer-copyright">
+      &copy; 2026 Alexander Burns
+    </div>
+
+    <div class="footer-right">
+      <a href="mailto:ajburns@stanford.edu" class="email-link">
+        ajburns@stanford.edu
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/subpage.js" defer></script>
+</body>
+</html>

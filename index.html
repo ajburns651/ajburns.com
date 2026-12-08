@@ -180,7 +180,7 @@
 
       <div class="timeline-line"></div>
 
-      <div class="timeline-row upcoming">
+      <div class="timeline-row">
         <div class="col-left">
           <div class="timeline-img-wrapper logo-wrapper">
             <img src="assets/images/slablogo.webp" alt="Stanford Space Rendezvous Laboratory" loading="lazy">
@@ -190,13 +190,16 @@
           <div class="timeline-dot dot-slab">SL</div>
         </div>
         <div class="col-right">
-          <div class="date-label">January 2027 — Incoming</div>
+          <div class="date-label">Fall 2026 – Present</div>
           <div class="exp-card">
             <h3>Stanford Space Rendezvous Laboratory (SLAB)</h3>
             <p>
-              Joining as a M.S. student contributing to spacecraft
-              rendezvous and distributed space systems.
+              Relative-orbit dynamics of a servicer flying an E/I-separated orbit around a rocket body during
+              laser detumbling. I derived a reduced-order ROE model of the laser push, designed a drag-offset
+              station keeping that uses the push to cancel differential drag (40&ndash;58% less &Delta;v in
+              simulation), and validated both against a coupled orbit&ndash;attitude simulator I wrote.
             </p>
+            <a href="experiences/slab.html" class="read-more" data-project="experiences/slab.html">Read More</a>
           </div>
         </div>
       </div>
@@ -216,9 +219,9 @@
           <div class="exp-card">
             <h3>UCSD Design Optimization Laboratory</h3>
             <p>
-              Concurrent quadrotor design and GNC optimization via nonlinear MPC. A
-              segment-wise warm-start strategy made randomized racecourse configurations
-              that previously stalled or diverged solve reliably.
+              Control co-design of a racing quadrotor: vehicle design variables and minimum-time
+              trajectories of a 13-state quaternion model through gates, plus receding-horizon MPC,
+              transcribed by collocation and shooting in JAX and CSDL and solved with IPOPT.
             </p>
             <a href="experiences/lsdo.html" class="read-more" data-project="experiences/lsdo.html">Read More</a>
           </div>
@@ -234,6 +237,29 @@
       <div class="projects-grid">
 
         <article class="project-item">
+          <a href="assets/docs/AA279B_Low_Energy_Transfers.pdf" target="_blank" rel="noopener">
+            <div class="project-thumb">
+              <img loading="lazy" src="assets/images/project_lowenergy.webp" alt="Back-propagated trajectories in the Sun-B1 frame, with the viable low-perigee transfers in black looping out a million kilometers">
+            </div>
+            <div class="project-body">
+              <span class="project-context">Stanford AA 279B &middot; 2026</span>
+              <h3>Low-Energy Transfer Design</h3>
+              <p class="project-subject">LEO &rarr; L2 Halo in the Sun-Perturbed Four-Body Problem</p>
+              <p>
+                A 14,400-state grid search in the Sun-perturbed four-body problem, refined into a
+                two-burn transfer whose halo insertion costs only millimeters per second.
+              </p>
+              <ul class="project-tags">
+                <li>MATLAB</li>
+                <li>BCR4BP</li>
+                <li>Optimization</li>
+              </ul>
+              <span class="project-cta">Read the report (PDF)</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-item">
           <a href="projects/cislunar.html" data-project="projects/cislunar.html">
             <div class="project-thumb">
               <img loading="lazy" src="assets/images/project_cislunar.webp" alt="Unstable L2 and stable L1 manifolds on either side of the Moon">
@@ -241,7 +267,7 @@
             <div class="project-body">
               <span class="project-context">Cislunar Independent Study &middot; 2026</span>
               <h3>Astrodynamics &amp; Trajectory Design</h3>
-              <p class="project-subject">Earth&ndash;Moon L2 &rarr; L1 Manifold Transfer</p>
+              <p class="project-subject">L2 &rarr; L1 Lyapunov Transfer via CR3BP Manifolds</p>
               <p>
                 A 52-day ballistic transfer between Lyapunov orbits, stitched from invariant manifolds
                 with multiple shooting and checked against a SPICE ephemeris model.
@@ -303,13 +329,36 @@
         </article>
 
         <article class="project-item">
+          <a href="assets/docs/AA228_Mykel_Kart.pdf" target="_blank" rel="noopener">
+            <div class="project-thumb">
+              <img loading="lazy" src="assets/images/project_mykelkart.webp" alt="A SuperTuxKart race frame split diagonally: on the left, the 128 by 96 pixel view the agent receives; on the right, the full game render">
+            </div>
+            <div class="project-body">
+              <span class="project-context">Stanford AA 228 &middot; 2026</span>
+              <h3>Vision-Based Reinforcement Learning</h3>
+              <p class="project-subject">Mykel Kart: Racing SuperTuxKart from Pixels</p>
+              <p>
+                A recurrent soft actor-critic agent that wins <strong>73% of races</strong> from raw 128&times;96 camera frames,
+                then gets stress-tested under reward and physics changes.
+              </p>
+              <ul class="project-tags">
+                <li>Python</li>
+                <li>SAC</li>
+                <li>POMDPs</li>
+              </ul>
+              <span class="project-cta">Read the report (PDF)</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-item">
           <a href="assets/docs/AA228_Batch_Reinforcement_Learning.pdf" target="_blank" rel="noopener">
             <div class="project-thumb">
               <img loading="lazy" src="assets/images/project_batchrl.webp" alt="Mountain car rolled out under the learned policy: forward, back up the left hill, then forward over the top to the goal flag">
             </div>
             <div class="project-body">
               <span class="project-context">Stanford AA 228 &middot; 2026</span>
-              <h3>Reinforcement Learning</h3>
+              <h3>Offline Reinforcement Learning</h3>
               <p class="project-subject">Model-Based Batch RL with Sparse MLE</p>
               <p>
                 Learns policies offline for MDPs up to 302,020 states and 9 actions in under 30 seconds,
@@ -319,29 +368,6 @@
                 <li>Python</li>
                 <li>MDPs</li>
                 <li>Value Iteration</li>
-              </ul>
-              <span class="project-cta">Read the report (PDF)</span>
-            </div>
-          </a>
-        </article>
-
-        <article class="project-item">
-          <a href="assets/docs/AA228_Bayesian_Network_Learning.pdf" target="_blank" rel="noopener">
-            <div class="project-thumb">
-              <img loading="lazy" src="assets/images/project_bayesnet.webp" alt="Learned Bayesian network for the wine-quality dataset">
-            </div>
-            <div class="project-body">
-              <span class="project-context">Stanford AA 228 &middot; 2026</span>
-              <h3>Bayesian Structure Learning</h3>
-              <p class="project-subject">K2 with Ordering-Based Search</p>
-              <p>
-                Learns near-optimal Bayesian network structures for 8-, 13-, and 50-variable datasets
-                in 2, 8, and 126 seconds, using hill-climbed variable orderings and 1000 parallel restarts.
-              </p>
-              <ul class="project-tags">
-                <li>Python</li>
-                <li>Bayes Nets</li>
-                <li>Search</li>
               </ul>
               <span class="project-cta">Read the report (PDF)</span>
             </div>
@@ -436,6 +462,29 @@
                 <li>Composites</li>
               </ul>
               <span class="project-cta">Read More</span>
+            </div>
+          </a>
+        </article>
+
+        <article class="project-item">
+          <a href="assets/docs/AA228_Bayesian_Network_Learning.pdf" target="_blank" rel="noopener">
+            <div class="project-thumb">
+              <img loading="lazy" src="assets/images/project_bayesnet.webp" alt="Learned Bayesian network for the wine-quality dataset">
+            </div>
+            <div class="project-body">
+              <span class="project-context">Stanford AA 228 &middot; 2026</span>
+              <h3>Bayesian Structure Learning</h3>
+              <p class="project-subject">K2 with Ordering-Based Search</p>
+              <p>
+                Learns near-optimal Bayesian network structures for 8-, 13-, and 50-variable datasets
+                in 2, 8, and 126 seconds, using hill-climbed variable orderings and 1000 parallel restarts.
+              </p>
+              <ul class="project-tags">
+                <li>Python</li>
+                <li>Bayes Nets</li>
+                <li>Search</li>
+              </ul>
+              <span class="project-cta">Read the report (PDF)</span>
             </div>
           </a>
         </article>

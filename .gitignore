@@ -1,0 +1,2 @@
+# Editable resume sources stay local; only the PDFs are published.
+*.docx
