@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <title>AB | LSDO Laboratory</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Undergraduate research at the UCSD Large-Scale Design Optimization Laboratory: minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions solved with IPOPT and JAX derivatives.">
+  <meta name="description" content="Undergraduate research at the UCSD Large-Scale Design Optimization Laboratory: minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions, airframe co-design, and receding-horizon NMPC, solved with IPOPT.">
   <meta property="og:title" content="UCSD Large-Scale Design Optimization Laboratory | Alexander Burns">
-  <meta property="og:description" content="Minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions solved with IPOPT and JAX derivatives.">
+  <meta property="og:description" content="Minimum-time optimal control of a full-state quadrotor through racing gates, comparing collocation and shooting transcriptions, airframe co-design, and receding-horizon NMPC, solved with IPOPT.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://ajburns.com/experiences/lsdo.html">
   <meta property="og:image" content="https://ajburns.com/assets/images/experiences/lsdo/hero.png">
@@ -77,6 +77,19 @@
 
     .results-table td:first-child {
       font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .figure-wide {
+      margin: 0 0 0.5rem;
+    }
+
+    .figure-wide img,
+    .figure-wide video {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      border: 1px solid #e4e4e4;
     }
 
     @media (max-width: 560px) {
@@ -171,26 +184,6 @@
       \tau_z = c_\tau(T_1 - T_2 + T_3 - T_4)$$
     <p class="eq-note">X-configuration allocation. Baseline vehicle: \(m = 1.5\) kg, \(l = 0.25\) m,
       \(J = \mathrm{diag}(0.02, 0.02, 0.04)\) kg&middot;m&sup2;, \(c_\tau = 0.01\) m, \(0 \le T_i \le 5\) N.</p>
-  </section>
-
-  <!-- CO-DESIGN AND MPC -->
-  <section class="experience-section">
-    <h3 class="experience-title">Design Variables and Receding-Horizon MPC</h3>
-
-    <div class="project-row">
-      <div class="project-text">
-        <p>
-          In the co-design problem, vehicle parameters enter the dynamics as design variables alongside \(t_f\) and the
-          thrust history, so the optimizer trades airframe against trajectory instead of fitting a trajectory to a
-          fixed vehicle. Because the problem is written in CSDL and JAX, derivatives with respect to the design
-          variables come from the same automatic differentiation as the trajectory terms.
-        </p>
-        <p>
-          The receding-horizon controller re-solves the optimal-control problem over a finite horizon from the current
-          state at each control step, applies the first control, and moves the horizon forward.
-        </p>
-      </div>
-    </div>
   </section>
 
   <!-- PROBLEM -->
@@ -303,6 +296,137 @@
     <p class="eq-note">Collocation segment flight times on the three-gate course: 1.75, 1.64 and 1.64 s, hover to hover.</p>
   </section>
 
+  <!-- CO-DESIGN -->
+  <section class="experience-section">
+    <h3 class="experience-title">Airframe Co-Design</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          Collocation converged reliably, so the co-design problem is built on it. It is written in CasADi so IPOPT
+          gets sparse exact Jacobians and Hessians. Three design variables enter the dynamics: arm length \(l\), prop
+          diameter \(D\) and electrical power per motor \(P\). The thrust limit comes from momentum theory, and mass and
+          inertia from a component build-up. The coefficients are set so the baseline
+          \(\boldsymbol d_0 = (0.25\ \text{m}, 0.20\ \text{m}, 57.6\ \text{W})\) reproduces the vehicle above exactly.
+        </p>
+      </div>
+    </div>
+
+    $$T_{\max} = \big(2\rho A\,(\eta P)^2\big)^{1/3},\ \ A = \tfrac{\pi}{4}D^2, \qquad
+      m = m_0 + 4\big(k_m P + k_p D^2 + \rho_a l + k_b P\big), \qquad
+      J_{xx} = J_{yy} = J_{0} + 2 m_r l^2 + \tfrac{2}{3} m_a l^2$$
+    <p class="eq-note">\(\eta = 0.7\) figure of merit; motor, prop, arm and battery mass per rotor; rotors as point
+      masses at the arm tips. Thrust is normalized, \(T_i = u_i T_{\max}(\boldsymbol d)\), \(0 \le u_i \le 1\).</p>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The course is solved as one problem: start at rest on the ground, fly through each gate at no less than 1 m/s
+          along its normal, with a free duration per segment.
+        </p>
+      </div>
+    </div>
+
+    $$\min_{\boldsymbol d,\ t_1, t_2, t_3,\ \boldsymbol x(\cdot), \boldsymbol u(\cdot)}\ \sum_j t_j
+      \quad \text{s.t.} \quad \dot{\boldsymbol x} = f(\boldsymbol x, \boldsymbol u; \boldsymbol d),\quad
+      \boldsymbol r(t_j) = \boldsymbol g_j,\quad
+      D \le 0.9\sqrt2\, l,\quad 2l + D \le 0.8\ \text{m},\quad P \le 100\ \text{W}$$
+    <p class="eq-note">Props must not overlap, the tip-to-tip span must fit through the gate, and power is capped
+      at the motor-class limit. A small thrust-rate penalty, \(10^{-3}\sum\|\Delta\boldsymbol u\|^2\), keeps the
+      bang-bang minimum-time problem from going singular.</p>
+
+    <figure class="figure-wide">
+      <img loading="lazy" src="../assets/images/experiences/lsdo/codesign.webp"
+        alt="Top and side views of three trajectories through the three gates, with total thrust-to-weight and speed over time for the baseline airframe, the co-designed airframe, and the co-designed airframe with a thrust margin">
+    </figure>
+    <p class="figure-caption">The baseline vehicle flies the course with the trajectory optimized alone. The co-designed
+      airframe flies the same path at higher speed.</p>
+
+    <table class="results-table">
+      <caption>Co-design results (IPOPT, 76 nodes)</caption>
+      <thead>
+        <tr><th>Case</th><th>l</th><th>D</th><th>P</th><th>Mass</th><th>T/W</th><th>Lap</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Baseline airframe, trajectory only</td><td>0.250 m</td><td>0.200 m</td><td>57.6 W</td><td>1.50 kg</td><td>1.36</td><td>2.91 s</td></tr>
+        <tr><td>Co-designed airframe</td><td>0.244 m</td><td>0.311 m</td><td>100 W</td><td>1.75 kg</td><td>2.26</td><td>1.92 s</td></tr>
+        <tr><td>Co-designed, thrust \(u_i \le 0.85\)</td><td>0.244 m</td><td>0.311 m</td><td>100 W</td><td>1.75 kg</td><td>2.26</td><td>2.13 s</td></tr>
+      </tbody>
+    </table>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The span and prop-clearance constraints are both active at the optimum, so the solver gives up a little arm
+          length for a larger prop. Power goes to its cap. The vehicle is 17% heavier but has 66% more thrust-to-weight,
+          and the lap is 34% shorter. Each solve took about 25 IPOPT iterations and under a second.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NMPC -->
+  <section class="experience-section">
+    <h3 class="experience-title">Receding-Horizon NMPC</h3>
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The co-designed trajectory is the reference for a nonlinear MPC. Every 40 ms, the controller takes the
+          measured state, solves a 20-step (0.8 s) tracking problem by multiple shooting with RK4, applies the first
+          control, and shifts the solution one step to warm-start the next solve. The NLP is built once in CasADi with
+          the state and reference window as parameters, and IPOPT runs with exact Hessians.
+        </p>
+      </div>
+    </div>
+
+    $$\min_{\boldsymbol u_{0:H-1}}\ \sum_{k=0}^{H-1}\Big(\|\boldsymbol x_k - \boldsymbol x^{\rm ref}_k\|^2_{W}
+      + w_u\|\boldsymbol u_k - \boldsymbol u^{\rm ref}_k\|^2\Big) + \|\boldsymbol x_H - \boldsymbol x^{\rm ref}_H\|^2_{W_H}
+      \quad \text{s.t.} \quad \boldsymbol x_{k+1} = \Phi_{\rm RK4}(\boldsymbol x_k, \boldsymbol u_k),\ \
+      \boldsymbol x_0 = \hat{\boldsymbol x}(t),\ \ 0 \le \boldsymbol u_k \le 1$$
+
+    <div class="project-row">
+      <div class="project-text">
+        <p>
+          The simulated plant has model error the controller does not know about: 15% more mass and a constant 1 N
+          crosswind. Replaying the planned thrust open loop misses every gate by 3&ndash;6 m. The NMPC tracks the
+          unconstrained reference to within 0.3 m at the first two gates, but misses the third by 0.79 m. That reference
+          already runs the motors at full thrust, so the controller has no thrust left to correct with. Planning
+          with a 15% thrust margin costs 0.21 s of lap time and cuts the worst gate miss to 0.14 m.
+        </p>
+      </div>
+    </div>
+
+    <figure class="figure-wide">
+      <video src="../assets/images/experiences/lsdo/nmpc-tracking.mp4" controls loop muted playsinline preload="metadata"
+        aria-label="3D animation: the NMPC-controlled quadrotor follows the reference through all three gates while the open-loop replay on the same plant falls away"></video>
+    </figure>
+    <p class="figure-caption">The margin reference flown on the plant with model error, 4&times; slow motion. Blue: NMPC.
+      Orange: open-loop replay of the planned thrust. The airframe is drawn at twice its size.</p>
+
+    <figure class="figure-wide">
+      <img loading="lazy" src="../assets/images/experiences/lsdo/nmpc.webp"
+        alt="Top views of the NMPC and open-loop runs for both references, position error over time, and NMPC solve time per step against the 40 ms control period">
+    </figure>
+    <p class="figure-caption">Top: NMPC and open-loop runs for each reference. Bottom: NMPC position error, and IPOPT
+      solve time per step against the 40 ms control period.</p>
+
+    <table class="results-table">
+      <caption>NMPC on the plant with model error</caption>
+      <thead>
+        <tr><th>Reference</th><th>Controller</th><th>Gate misses</th><th>Position RMS</th><th>Solve time, median / max</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>No thrust margin</td><td>Open loop</td><td>3.02, 5.13, 6.49 m</td><td>6.52 m</td><td>&ndash;</td></tr>
+        <tr><td>No thrust margin</td><td>NMPC</td><td>0.30, 0.06, 0.79 m</td><td>0.33 m</td><td>35 / 63 ms</td></tr>
+        <tr><td>15% thrust margin</td><td>Open loop</td><td>3.06, 5.33, 6.25 m</td><td>7.74 m</td><td>&ndash;</td></tr>
+        <tr><td>15% thrust margin</td><td>NMPC</td><td>0.03, 0.04, 0.14 m</td><td>0.06 m</td><td>19 / 28 ms</td></tr>
+      </tbody>
+    </table>
+    <p class="eq-note">Gate miss is the distance from the gate centre where the path crosses the gate plane. On the
+      nominal plant the NMPC passes every gate within 0.025 m. Solve times are on a laptop CPU, with IPOPT through CasADi.</p>
+  </section>
+
   <!-- NEXT -->
   <section class="experience-section">
     <h3 class="experience-title">Next Steps</h3>
@@ -310,6 +434,8 @@
     <div class="project-row">
       <div class="project-text">
         <ul>
+          <li>Add integral action or a disturbance estimator to the NMPC to remove the steady wind offset, and
+            choose the thrust margin inside the co-design problem rather than fixing it at 15%.</li>
           <li>Treat each gate as a disk the vehicle passes through, not a point it reaches, so the solver can use the
             whole opening.</li>
           <li>Replace the fixed gate-to-segment assignment with progress (complementarity) constraints, following
@@ -326,7 +452,8 @@
       <div class="skill-tag">Nonlinear Optimal Control</div>
       <div class="skill-tag">Collocation &amp; Multiple Shooting</div>
       <div class="skill-tag">IPOPT &amp; modOpt</div>
-      <div class="skill-tag">JAX &amp; CSDL</div>
+      <div class="skill-tag">JAX, CSDL &amp; CasADi</div>
+      <div class="skill-tag">Control Co-Design &amp; NMPC</div>
       <div class="skill-tag">Quaternion Rigid-Body Dynamics</div>
     </div>
   </section>
